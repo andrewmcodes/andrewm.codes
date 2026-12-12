@@ -1,49 +1,61 @@
 version: 2
 
+# One grouped PR per ecosystem, at most one open at a time, and a 7-day
+# cooldown before a new release is proposed. Cooldown applies to version
+# updates only; security updates still arrive right away, grouped separately.
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
     groups:
-      minor-and-patch:
-        update-types:
-          - minor
-          - patch
-      tailwind:
+      npm:
+        applies-to: version-updates
         patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-      bridgetown-frontend:
+          - "*"
+      npm-security:
+        applies-to: security-updates
         patterns:
-          - "@hotwired/*"
-          - "@fontsource/*"
-          - "@fontsource-variable/*"
+          - "*"
 
   - package-ecosystem: bundler
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
     groups:
-      bridgetown:
+      bundler:
+        applies-to: version-updates
         patterns:
-          - "bridgetown*"
-      minor-and-patch:
-        update-types:
-          - minor
-          - patch
+          - "*"
+      bundler-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
     groups:
-      actions:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
         patterns:
           - "*"

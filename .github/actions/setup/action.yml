@@ -23,7 +23,7 @@ runs:
       uses: andrewmcodes/actions/setup-ruby@59ebbcd16f9f7292abed58824b1ab44348470b6c # main
 
     - if: inputs.node != 'false'
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
 
@@ -32,7 +32,7 @@ runs:
       run: corepack enable
 
     - if: inputs.node != 'false'
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.local/share/pnpm/store
         key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
