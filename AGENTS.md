@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack
 
-Bridgetown 2.2+ (ERB + ViewComponent), Ruby 4.0.3, Node 22, pnpm. Tailwind v4 + Radix UI Colors (Sage + Mint). Rouge for syntax highlighting. Cloudflare Workers Static Assets deploy (see `wrangler.jsonc`). Tooling versions and tasks are owned by `mise.toml`; secrets are managed by `fnox` with the macOS Keychain provider — `fnox.toml` (plaintext, committed) declares which env vars to populate and references Keychain entries under the `fnox-andrewmcodes-v8` service; values themselves never live in git.
+Bridgetown 2.2+ (ERB + ViewComponent), Ruby 4.0.10, Node 22, pnpm. Tailwind v4 + Radix UI Colors (Sage + Mint). Rouge for syntax highlighting. Cloudflare Workers Static Assets deploy (see `wrangler.jsonc`). Tooling versions and tasks are owned by `mise.toml`; secrets are managed by `fnox` with the macOS Keychain provider — `fnox.toml` (plaintext, committed) declares which env vars to populate and references Keychain entries under the `fnox-andrewmcodes-v8` service; values themselves never live in git.
 
 ## Commands
 

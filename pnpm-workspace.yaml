@@ -11,3 +11,7 @@ allowBuilds:
 # Keep supply-chain age checks enabled, but avoid CI failures on freshly
 # published Dependabot bumps by reducing the default 24h window to 6h.
 minimumReleaseAge: 0.25
+# Patched releases of transitive build-time dependencies, same major as their parents expect.
+overrides:
+  fflate@0.7: ">=0.7.5 <0.8"
+  postcss-selector-parser@6: ">=6.1.5 <7"
