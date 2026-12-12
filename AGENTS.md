@@ -91,7 +91,7 @@ Theme detection is inlined in `src/_layouts/default.erb` and runs synchronously 
 
 ## CI / Deploy
 
-`.github/workflows/ci.yml` runs four jobs on push/PR: `standardrb` lint, `bundle exec rake test`, a full production build (exercises OG generation), and a deploy job gated on the other three. The site is deployed to **Cloudflare Workers Static Assets** (see `wrangler.jsonc`) via `cloudflare/wrangler-action@v4`:
+`.github/workflows/ci.yml` runs two jobs on push/PR: `checks-and-build` (one setup, then standardrb, bundler-audit, typecheck, steep, `bundle exec rake test`, commitlint, and a full production build that exercises OG generation) and a deploy job gated on it. The site is deployed to **Cloudflare Workers Static Assets** (see `wrangler.jsonc`) via `cloudflare/wrangler-action@v4`:
 
 - Push to `main` → `wrangler deploy` to production.
 - PR from a same-repo branch → `wrangler versions upload --preview-alias <slug>`, then `gh pr comment` posts the preview URL. Branch slug is built as `pr-<num>-<head-ref>` lowercased, non-alphanumerics → `-`, capped at 40 chars.
