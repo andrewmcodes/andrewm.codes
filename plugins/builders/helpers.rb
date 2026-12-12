@@ -7,6 +7,7 @@
 # - +latest_commit_sha+ / +latest_commit_url+ → footer build-provenance links
 # - +related_posts(resource, limit = 4)+ → tag-overlap related posts
 # - +should_show_toc(resource)+ → whether to render a table of contents
+# - +font_preload_paths+ → fingerprinted Latin Geist woff2 files to preload
 class Builders::Helpers < SiteBuilder
   # Registers all view helpers. Runs once during site setup.
   # @return [void]
@@ -15,6 +16,12 @@ class Builders::Helpers < SiteBuilder
     # git on every page. CF_PAGES_COMMIT_SHA (Cloudflare) and GITHUB_SHA (CI)
     # are preferred; local builds fall back to `git rev-parse`.
     commit_sha = resolve_commit_sha
+
+    helper :font_preload_paths do
+      (site.frontend_manifest || {}).values
+        .grep(/\Ageist(-mono)?-latin-wght-normal-\w+\.woff2\z/)
+        .map { |file| "/_bridgetown/static/#{file}" }
+    end
 
     helper :build_title do |resource|
       if resource.relative_url == "/"
