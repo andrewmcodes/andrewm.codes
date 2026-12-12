@@ -107,6 +107,22 @@
     "width": 1348,
     "height": 1028
   },
+  "posts/how-to-set-up-ruby-on-rails-6-and-tailwindcss-1-1-4/rails-welcome.png": {
+    "width": 1280,
+    "height": 720
+  },
+  "posts/how-to-set-up-ruby-on-rails-6-and-tailwindcss-1-1-4/tailwind-home-index.jpg": {
+    "width": 1075,
+    "height": 965
+  },
+  "posts/how-to-set-up-ruby-on-rails-6-and-tailwindcss-1-1-4/updated-tailwind-home-index.jpg": {
+    "width": 1079,
+    "height": 965
+  },
+  "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/cowboy-pooh.gif": {
+    "width": 320,
+    "height": 177
+  },
   "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/google-fonts.png": {
     "width": 839,
     "height": 635
@@ -182,5 +198,21 @@
   "posts/twitter-avatar/blackmagic-so-profile-progress-bar-twitter-tool": {
     "width": 1194,
     "height": 672
+  },
+  "posts/use-tailwind-css-1-0-in-your-rails-app/home-index.png": {
+    "width": 630,
+    "height": 598
+  },
+  "posts/use-tailwind-css-1-0-in-your-rails-app/rails-welcome.png": {
+    "width": 1280,
+    "height": 720
+  },
+  "posts/use-tailwind-css-1-0-in-your-rails-app/tailwind-home-index.png": {
+    "width": 630,
+    "height": 596
+  },
+  "posts/use-tailwind-css-1-0-in-your-rails-app/updated-tailwind-home-index.png": {
+    "width": 628,
+    "height": 600
   }
 }
