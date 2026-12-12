@@ -46,7 +46,11 @@ jobs:
               fi
       # minitest builds the site into output/ in the test environment; start
       # the production build from an empty output/ so the artifact is clean.
+      # Runs even when a check fails, so the build still reports its own
+      # result; the upload step's default success() gate keeps a failed run
+      # from producing a deployable artifact.
       - name: Production build
+        if: ${{ !cancelled() }}
         env:
           BRIDGETOWN_ENV: production
         run: |
