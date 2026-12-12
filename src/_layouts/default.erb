@@ -112,6 +112,10 @@
     <link rel="me" href="https://www.linkedin.com/in/andrewmcodes/">
     <link rel="me" href="https://x.com/andrewmcodes">
 
+    <% font_preload_paths.each do |href| %>
+      <link rel="preload" href="<%= href %>" as="font" type="font/woff2" crossorigin>
+    <% end %>
+
     <link rel="stylesheet" href="<%= asset_path :css %>">
 
     <link

@@ -1,6 +1,6 @@
 ---
 layout: post_layout
 back:
-  path: /posts
+  path: /posts/
   label: All Posts
 ---

@@ -44,7 +44,7 @@ and in the other:
 
 You should see rails welcome page if you navigate to `localhost:3000` in your browser.
 
-![rails default information page](https://guides.rubyonrails.org/images/getting_started/rails_welcome.png)
+![rails default information page](<%= imagekit_url 'posts/use-tailwind-css-1-0-in-your-rails-app/rails-welcome.png', :medium %>)
 
 ## Generate a Home controller
 
@@ -75,7 +75,7 @@ end
 
 Restart your Rails server, and now you should see the following on `localhost:3000`
 
-![home index](https://i.imgur.com/A47j9dx.png)
+![home index](<%= imagekit_url 'posts/use-tailwind-css-1-0-in-your-rails-app/home-index.png' %>)
 
 ## Install Tailwind CSS
 
@@ -175,7 +175,7 @@ to:
 
 Restart the Rails server and webpack-dev-server and you should now see the following on `localhost:3000`
 
-![tailwind home index](https://i.imgur.com/C64oFFy.png)
+![tailwind home index](<%= imagekit_url 'posts/use-tailwind-css-1-0-in-your-rails-app/tailwind-home-index.png' %>)
 
 Tailwind should now be working so lets tweak our views to see some Tailwind goodness.
 
@@ -218,7 +218,7 @@ to:
 
 You should now see the following page when you navigate to `localhost:3000`
 
-![updated tailwind home index](https://i.imgur.com/okfqCoS.png)
+![updated tailwind home index](<%= imagekit_url 'posts/use-tailwind-css-1-0-in-your-rails-app/updated-tailwind-home-index.png' %>)
 
 And now you have Tailwind CSS working in your Rails app!
 

@@ -18,7 +18,7 @@ A font can make or break your design, and as a result many of us are probably no
 
 Make your Rails app do this:
 
-![Cowboy Pooh Gif](https://media.giphy.com/media/MFgOHNWX6dDxwJ7bKe/giphy.gif)
+![Cowboy Pooh Gif](<%= imagekit_url 'posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/cowboy-pooh.gif' %>)
 
 (GET IT?!?)
 

@@ -1,4 +1,6 @@
 require "minitest_helper"
+require "nokolexbor"
+require "uri"
 
 # Cloudflare _headers is copied from src/_headers into the destination by
 # plugins/builders/headers.rb at :site, :post_write (Bridgetown skips
@@ -37,6 +39,25 @@ class TestHeaders < Bridgetown::Test
 
   it "allows the Cloudflare Web Analytics beacon in script-src" do
     expect(HEADERS).must_match %r{script-src [^\n]*https://static\.cloudflareinsights\.com}
+  end
+
+  it "does not mark OG images immutable, since their URLs are not fingerprinted" do
+    og_rule = HEADERS[%r{^/og/\*\n(  .*\n)+}]
+
+    expect(og_rule).must_include "Cache-Control: public, max-age=86400"
+    expect(og_rule).wont_include "immutable"
+  end
+
+  it "allows every image host the build references in img-src" do
+    img_src = HEADERS[/img-src ([^;]+);/, 1].split
+    destination = File.expand_path("../output", __dir__)
+    hosts = Dir.glob(File.join(destination, "**/*.html")).flat_map do |file|
+      Nokolexbor::HTML(File.read(file)).css("img").filter_map do |img|
+        URI(img["src"]).then { |uri| "#{uri.scheme}://#{uri.host}" if uri.host }
+      end
+    end.uniq
+
+    expect(hosts - img_src).must_equal []
   end
 
   it "caches the persistent shell avatar across reloads" do
