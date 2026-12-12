@@ -60,6 +60,42 @@ class TestImages < Bridgetown::Test
       expect(cover["height"]).must_equal "48"
     end
 
+    it "sizes ImageKit images from the recorded dimensions" do
+      html get "/p/rails-coverage-tools-codefactor/"
+      image = document.query_selector("main img[src*='codefactor-landing-page-1']")
+      base = "#{ENDPOINT}/posts/rails-coverage-tools-codefactor/codefactor-landing-page-1.jpg"
+
+      expect(image["width"]).must_equal "800"
+      expect(image["height"]).must_equal "384"
+      expect(image["srcset"]).must_equal(
+        "#{base}?tr=w-400 400w, #{base}?tr=w-800 800w, #{base}?tr=w-1200 1200w, #{base}?tr=w-1241 1241w"
+      )
+      expect(image["sizes"]).must_equal "(min-width: 656px) 608px, calc(100vw - 48px)"
+    end
+
+    it "gives every ImageKit post image dimensions and a srcset" do
+      destination = File.expand_path("../output", __dir__)
+      unsized = Dir.glob(File.join(destination, "p/**/index.html")).flat_map do |file|
+        Nokolexbor::HTML(File.read(file)).css("main img").filter_map do |img|
+          img["src"] if img["src"].to_s.start_with?(ENDPOINT) && !(img["width"] && img["height"] && img["srcset"])
+        end
+      end
+
+      expect(unsized).must_equal []
+    end
+
+    it "describes post images instead of naming their files" do
+      destination = File.expand_path("../output", __dir__)
+      filename_alts = Dir.glob(File.join(destination, "p/**/index.html")).flat_map do |file|
+        Nokolexbor::HTML(File.read(file)).css("main img").filter_map do |img|
+          alt = img["alt"].to_s
+          alt if alt.match?(/\A\w+(_\w+)+\z/) || alt.casecmp?("alt text")
+        end
+      end
+
+      expect(filename_alts).must_equal []
+    end
+
     # The migration's whole point: no post should depend on an image host we no
     # longer control. Both of these were also outside the img-src CSP allowlist.
     it "references no Cloudinary or dev.to images anywhere in the build" do

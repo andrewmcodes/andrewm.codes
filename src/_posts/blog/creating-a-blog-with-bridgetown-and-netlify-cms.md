@@ -55,7 +55,7 @@ Our new site has been generated! :tada:
 
 Let's take a look! Run `yarn start` in your terminal and open `http://localhost:4000` in your browser.
 
-![Alt Text](<%= imagekit_url 'posts/creating-a-blog-with-bridgetown-and-netlify-cms/m9dg93scfne9srinnpkw.jpg', :medium %>)
+![Default Bridgetown home page with Home, About and Posts links](<%= imagekit_url 'posts/creating-a-blog-with-bridgetown-and-netlify-cms/m9dg93scfne9srinnpkw.jpg', :medium %>)
 
 #### Optional Styling
 
@@ -221,7 +221,7 @@ git push --set-upstream origin main
 1. Set the publish directory to `output`
 1. Deploy site
 
-![Alt Text](<%= imagekit_url 'posts/creating-a-blog-with-bridgetown-and-netlify-cms/n0mh8jeu3wedgfz81wwt.jpg' %>)
+![Netlify deploy settings with yarn deploy as the build command and output as the publish directory](<%= imagekit_url 'posts/creating-a-blog-with-bridgetown-and-netlify-cms/n0mh8jeu3wedgfz81wwt.jpg' %>)
 
 ### Netlify Identity
 
@@ -267,7 +267,7 @@ To go back to your site, change your url to the root, or click the user icon in 
 
 After the deploy finishes (it is very quick if you followed along), the content you changed or added should be reflected! I updated the index page, and my site now looks like:
 
-![Alt Text](<%= imagekit_url 'posts/creating-a-blog-with-bridgetown-and-netlify-cms/y2q7dh2fqorxdnjxs151.jpg', :medium %>)
+![Deployed Bridgetown Netlify CMS Starter home page](<%= imagekit_url 'posts/creating-a-blog-with-bridgetown-and-netlify-cms/y2q7dh2fqorxdnjxs151.jpg', :medium %>)
 
 ### Wrap up
 
