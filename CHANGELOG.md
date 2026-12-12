@@ -1,5 +1,19 @@
 # Changelog
 
+## [9.1.2](https://github.com/andrewmcodes/andrewm.codes/compare/v9.1.1...v9.1.2) (2026-12-12)
+
+
+### Performance
+
+* drop turbo for native view transitions and prefetch ([#625](https://github.com/andrewmcodes/andrewm.codes/issues/625)) ([cae3ee4](https://github.com/andrewmcodes/andrewm.codes/commit/cae3ee402a989d99790601a171768d4f8a3e01ea))
+* fix og caching, preload fonts, self-host images and tighten csp ([#628](https://github.com/andrewmcodes/andrewm.codes/issues/628)) ([483a89f](https://github.com/andrewmcodes/andrewm.codes/commit/483a89fed3c55642f1f284e83a574d9b0739e05e))
+* size post images and replace filename alt text ([#626](https://github.com/andrewmcodes/andrewm.codes/issues/626)) ([cad5448](https://github.com/andrewmcodes/andrewm.codes/commit/cad5448cfd6fc238ac61b0b019821753418c75ca))
+
+
+### Documentation
+
+* update pieces article ([94ea875](https://github.com/andrewmcodes/andrewm.codes/commit/94ea8753d5abfd5dc57ca44c32b0fed4a3c00431))
+
 ## [9.1.1](https://github.com/andrewmcodes/andrewm.codes/compare/v9.1.0...v9.1.1) (2026-09-12)
 
 
