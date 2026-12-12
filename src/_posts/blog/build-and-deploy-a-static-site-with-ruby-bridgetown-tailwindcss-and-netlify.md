@@ -286,7 +286,7 @@ main {
 
 If you added these styles, your homepage should now look like:
 
-![homepage](<%= imagekit_url 'posts/build-and-deploy-a-static-site-with-ruby-bridgetown-tailwindcss-and-netlify/homepage.jpg', :medium %>)
+![Example Bridgetown and Tailwind CSS site with a red header and a “Home” heading](<%= imagekit_url 'posts/build-and-deploy-a-static-site-with-ruby-bridgetown-tailwindcss-and-netlify/homepage.jpg', :medium %>)
 
 ### Deployment with Netlify
 

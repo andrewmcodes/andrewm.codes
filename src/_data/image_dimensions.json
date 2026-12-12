@@ -1,0 +1,186 @@
+{
+  "posts/a11y-in-rails-automated-linting-with-accesslint/access-lint-dashboard.jpg": {
+    "width": 1253,
+    "height": 827
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/access-lint-home-page.jpg": {
+    "width": 1263,
+    "height": 723
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/access-lint-setup.jpg": {
+    "width": 1263,
+    "height": 722
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/failing-access-lint.jpg": {
+    "width": 769,
+    "height": 508
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/github-marketplace.jpg": {
+    "width": 585,
+    "height": 875
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/github-new-pr.jpg": {
+    "width": 1263,
+    "height": 722
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/passing-access-lint.jpg": {
+    "width": 785,
+    "height": 319
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/posts-index-page.jpg": {
+    "width": 1263,
+    "height": 722
+  },
+  "posts/a11y-in-rails-automated-linting-with-accesslint/rails-welcome-page.jpg": {
+    "width": 1266,
+    "height": 723
+  },
+  "posts/adding-webmentions-to-a-bridgetown-site/webmention-example.png": {
+    "width": 1448,
+    "height": 623
+  },
+  "posts/automating-ruby-gem-releases-with-github-actions/release-please-github-release": {
+    "width": 2512,
+    "height": 1162
+  },
+  "posts/automating-ruby-gem-releases-with-github-actions/release-please-pr": {
+    "width": 1792,
+    "height": 766
+  },
+  "posts/build-and-deploy-a-static-site-with-ruby-bridgetown-tailwindcss-and-netlify/homepage.jpg": {
+    "width": 1278,
+    "height": 921
+  },
+  "posts/build-and-deploy-a-static-site-with-ruby-bridgetown-tailwindcss-and-netlify/netlify-deploy-settings.jpg": {
+    "width": 979,
+    "height": 555
+  },
+  "posts/build-and-deploy-a-static-site-with-ruby-bridgetown-tailwindcss-and-netlify/netlify-new-site.jpg": {
+    "width": 978,
+    "height": 556
+  },
+  "posts/creating-a-blog-with-bridgetown-and-netlify-cms/m9dg93scfne9srinnpkw.jpg": {
+    "width": 848,
+    "height": 260
+  },
+  "posts/creating-a-blog-with-bridgetown-and-netlify-cms/n0mh8jeu3wedgfz81wwt.jpg": {
+    "width": 739,
+    "height": 703
+  },
+  "posts/creating-a-blog-with-bridgetown-and-netlify-cms/netlify-cms-admin-page.jpg": {
+    "width": 847,
+    "height": 689
+  },
+  "posts/creating-a-blog-with-bridgetown-and-netlify-cms/netlify-cms-login.jpg": {
+    "width": 846,
+    "height": 967
+  },
+  "posts/creating-a-blog-with-bridgetown-and-netlify-cms/netlify-cms.jpg": {
+    "width": 852,
+    "height": 464
+  },
+  "posts/creating-a-blog-with-bridgetown-and-netlify-cms/y2q7dh2fqorxdnjxs151.jpg": {
+    "width": 845,
+    "height": 483
+  },
+  "posts/deploy-bridgetown-to-github-pages/github-pages-public-url": {
+    "width": 800,
+    "height": 299
+  },
+  "posts/deploy-bridgetown-to-github-pages/github-pages-public-url-2": {
+    "width": 1334,
+    "height": 817
+  },
+  "posts/getting-started-with-obsidian/live-preview-modal.png": {
+    "width": 1136,
+    "height": 912
+  },
+  "posts/getting-started-with-obsidian/obsidian-create-new-vault.png": {
+    "width": 912,
+    "height": 762
+  },
+  "posts/getting-started-with-obsidian/obsidian-splash-screen.png": {
+    "width": 912,
+    "height": 762
+  },
+  "posts/getting-started-with-obsidian/simple-obsidian-vault.png": {
+    "width": 1348,
+    "height": 1028
+  },
+  "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/google-fonts.png": {
+    "width": 839,
+    "height": 635
+  },
+  "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/lighthouse-audit-cdn.png": {
+    "width": 1805,
+    "height": 918
+  },
+  "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/lighthouse-audit-self-hosted.png": {
+    "width": 720,
+    "height": 321
+  },
+  "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/webpack-dev-server-logs.png": {
+    "width": 880,
+    "height": 498
+  },
+  "posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/welcome-page.png": {
+    "width": 850,
+    "height": 268
+  },
+  "posts/minimalist-habit-tracker-template-for-obsidian/obsidian-daily-note-template": {
+    "width": 622,
+    "height": 467
+  },
+  "posts/minimalist-habit-tracker-template-for-obsidian/obsidian-habit-tracker-dashboard": {
+    "width": 896,
+    "height": 204
+  },
+  "posts/rails-coverage-tools-codefactor/codefactor-add-repository-3.jpg": {
+    "width": 1241,
+    "height": 603
+  },
+  "posts/rails-coverage-tools-codefactor/codefactor-badge-6.jpg": {
+    "width": 1241,
+    "height": 586
+  },
+  "posts/rails-coverage-tools-codefactor/codefactor-dashboard-2.jpg": {
+    "width": 1241,
+    "height": 599
+  },
+  "posts/rails-coverage-tools-codefactor/codefactor-landing-page-1.jpg": {
+    "width": 1241,
+    "height": 595
+  },
+  "posts/rails-coverage-tools-codefactor/codefactor-project-page-5.jpg": {
+    "width": 1240,
+    "height": 587
+  },
+  "posts/rails-coverage-tools-codefactor/codefactor-updated-dashboard-4.jpg": {
+    "width": 1241,
+    "height": 599
+  },
+  "posts/rails-coverage-tools-coverband/coverband-1.jpg": {
+    "width": 1231,
+    "height": 978
+  },
+  "posts/rails-coverage-tools-coverband/coverband-2.jpg": {
+    "width": 1231,
+    "height": 974
+  },
+  "posts/rails-coverage-tools-coverband/coverband-3.jpg": {
+    "width": 1231,
+    "height": 1862
+  },
+  "posts/rails-coverage-tools-coverband/coverband-4.jpg": {
+    "width": 1231,
+    "height": 3917
+  },
+  "posts/ruby-s-shovel-method-digging-deeper/blursed-ruby-shovel-code-screenshot.png": {
+    "width": 685,
+    "height": 340
+  },
+  "posts/twitter-avatar/blackmagic-so-profile-progress-bar-twitter-tool": {
+    "width": 1194,
+    "height": 672
+  }
+}

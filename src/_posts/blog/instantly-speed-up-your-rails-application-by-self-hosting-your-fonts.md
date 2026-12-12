@@ -91,7 +91,7 @@ html {
 
 Now if we start the Rails server (`bin/rails s`), and navigate to `localhost:3000`, we should see our simple landing page being rendered with our nice, new font.
 
-![Welcome Page](<%= imagekit_url 'posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/welcome-page.png', :medium %>)
+![Rails page with a Welcome#index heading rendered in the self-hosted font](<%= imagekit_url 'posts/instantly-speed-up-your-rails-application-by-self-hosting-your-fonts/welcome-page.png', :medium %>)
 
 ## The Problem...
 

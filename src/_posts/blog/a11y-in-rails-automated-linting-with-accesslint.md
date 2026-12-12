@@ -57,7 +57,7 @@ bin/webpack-dev-server
 
 If you navigate to `localhost:3000` in your browser, you should see the Rails welcome page:
 
-![rails_welcome_page]
+![Rails 6 default welcome page reading “Yay! You’re on Rails!”][rails_welcome_page]
 
 ### Create Repository
 
@@ -78,21 +78,21 @@ Your code should now be online in your repo.
 
 Navigate to [AccessLint] in your browser, and click `Sign in with Github`:
 
-![access_lint_home_page]
+![AccessLint home page with the “Sign in with GitHub” button highlighted][access_lint_home_page]
 
 After you authenticate with GitHub, you should be redirected back to the AccessLint setup page. Click `Set up a new installation`:
 
-![access_lint_setup]
+![AccessLint showing no active installations, with “Set up a new installation” highlighted][access_lint_setup]
 
 You should get redirected to the AccessLint app on the GitHub Marketplace. Click `Open Source` under the `Pricing and setup` header, and then `Install it for free`:
 
-![github_marketplace]
+![AccessLint on GitHub Marketplace with the free Open Source plan and “Install it for free” highlighted][github_marketplace]
 
 Choose whether you want to install the AccessLint app for all your repos or specifically select your demo repo, and accept the permissions.
 
 AccessLint should now be installed!
 
-![access_lint_dashboard]
+![AccessLint dashboard showing the Open Source plan and access_lint_demo as an active repo][access_lint_dashboard]
 
 ### Testing
 
@@ -113,7 +113,7 @@ This will scaffold out some resources for us and add `Post` to our database sche
 
 Restart your Rails server and open `localhost:3000/posts` to make sure everything is working correctly
 
-![posts_index_page]
+![Scaffolded Rails posts index page with an empty table and a New Post link][posts_index_page]
 
 Let's also make a change to `app/views/posts/_form.html.erb` that will trigger a failing lint. We are going to add an inaccessible image to the Post index page:
 
@@ -137,11 +137,11 @@ git push --set-upstream origin access-lint-test
 
 Now open the repo on GitHub and open a pull request for these changes:
 
-![github_new_pr]
+![GitHub repository page with the “Compare & pull request” button highlighted for the access-lint-test branch][github_new_pr]
 
 AccessLint should run automatically if we have set it up correctly. After it runs, it should flag our missing `alt` attribute:
 
-![failing_access_lint]
+![AccessLint bot review comment flagging an img tag that is missing an alt attribute][failing_access_lint]
 
 Let's follow the instructions AccessLint has given us to fix the issue and add an `alt` tag to our image:
 
@@ -162,7 +162,7 @@ git push
 
 If all is well, the AccessLint check should now pass!
 
-![passing_access_lint]
+![GitHub pull request showing all checks passed, including the AccessLint review][passing_access_lint]
 
 ## Summary
 

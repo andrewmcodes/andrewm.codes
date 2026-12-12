@@ -8,9 +8,11 @@
 // Each file lands at ImageKit path posts/<slug>/<name>.<ext> and the script
 // prints a `![alt](<%= imagekit_url '…' %>)` line to paste into the post.
 // Uploads are idempotent: useUniqueFileName off + overwriteFile on, so a
-// re-run replaces rather than duplicates.
+// re-run replaces rather than duplicates. Each upload's dimensions are merged
+// into src/_data/image_dimensions.json, which the image inspector uses for
+// width/height and srcset.
 
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -25,9 +27,11 @@ const EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", "
  * @property {string} fileName
  * @property {string} stem
  * @property {number|null} width
+ * @property {number|null} height
  */
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const DIMENSIONS_FILE = path.join(ROOT, "src", "_data", "image_dimensions.json");
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -138,7 +142,7 @@ async function handle(name) {
 
   if (dryRun) {
     console.log(`DRY  ${name}\n  -> posts/${slug}/${fileName}`);
-    results.push({ name, fileName, stem, width: null });
+    results.push({ name, fileName, stem, width: null, height: null });
     return;
   }
 
@@ -146,7 +150,7 @@ async function handle(name) {
     const fileBytes = await readFile(path.join(stagingDir, name));
     const { filePath, width, height } = await upload({ fileBytes, folder: `posts/${slug}`, fileName });
     console.log(`OK   ${filePath} (${width}x${height})`);
-    results.push({ name, fileName, stem, width });
+    results.push({ name, fileName, stem, width, height });
   } catch (error) {
     console.error(`FAIL ${name}\n  -> ${error instanceof Error ? error.message : String(error)}`);
     failures += 1;
@@ -164,6 +168,21 @@ await Promise.all(
 const ordered = images
   .map((name) => results.find((result) => result.name === name))
   .filter((result) => result !== undefined);
+
+/** @param {Result[]} uploaded */
+async function recordDimensions(uploaded) {
+  const dimensions = JSON.parse(await readFile(DIMENSIONS_FILE, "utf8"));
+  for (const { fileName, width, height } of uploaded) {
+    if (width && height) dimensions[`posts/${slug}/${fileName}`] = { width, height };
+  }
+  const sorted = Object.fromEntries(Object.entries(dimensions).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(DIMENSIONS_FILE, JSON.stringify(sorted, null, 2) + "\n");
+}
+
+if (!dryRun && ordered.length) {
+  await recordDimensions(ordered);
+  console.log(`\nRecorded dimensions in ${path.relative(ROOT, DIMENSIONS_FILE)}`);
+}
 
 if (ordered.length) {
   console.log(`\n--- paste into src/_posts/…/${slug}.md ---\n`);
