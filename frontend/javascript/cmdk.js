@@ -1,7 +1,6 @@
 // @ts-check
 // Command palette over a static search.json built by Builders::SearchIndex.
-// Opens with ⌘K / Ctrl+K or the topbar search button. All event bindings live
-// on document so they survive Turbo navigations including back-button restore.
+// Opens with ⌘K / Ctrl+K or the topbar search button.
 
 /**
  * @typedef {Object} SearchEntry

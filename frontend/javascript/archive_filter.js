@@ -1,10 +1,7 @@
-const boundArchives = new WeakSet();
-
 function initArchives() {
   document.querySelectorAll("[data-archive]").forEach((archive) => {
     const controls = archive.querySelector("[data-archive-controls]");
-    if (!controls || boundArchives.has(controls)) return;
-    boundArchives.add(controls);
+    if (!controls) return;
     const items = [...archive.querySelectorAll("[data-archive-item]")];
     const query = controls.querySelector("[data-archive-query]");
     const language = controls.querySelector("[data-archive-language]");
@@ -47,5 +44,4 @@ function initArchives() {
     controls.disabled = false;
   });
 }
-document.addEventListener("turbo:load", initArchives);
 initArchives();

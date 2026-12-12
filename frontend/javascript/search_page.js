@@ -5,7 +5,6 @@
 const INDEX_URL = "/search.json";
 const MAX_RESULTS = 30;
 const DEBOUNCE_MS = 120;
-const boundForms = new WeakSet();
 
 function score(entry, terms) {
   const hay = `${entry.title} ${entry.tags || ""}`.toLowerCase();
@@ -35,10 +34,6 @@ async function initSearchPage() {
   const status = document.querySelector("[data-search-status]");
   const suggestions = document.querySelector("[data-search-suggestions]");
   if (!form || !input || !list || !status) return; // not the search page
-  // A Turbo-restored clone needs new listeners; repeated initialization of
-  // the same live element does not.
-  if (boundForms.has(form)) return;
-  boundForms.add(form);
 
   let entries = [];
   try {
@@ -97,5 +92,4 @@ async function initSearchPage() {
   form.addEventListener("submit", (e) => e.preventDefault());
 }
 
-document.addEventListener("turbo:load", initSearchPage);
 initSearchPage();

@@ -1,5 +1,4 @@
 // Mobile navigation: the trigger toggles an animated panel + backdrop.
-// Event delegation so the toggle keeps working after Turbo navigations.
 const MENU_ID = "mobile-menu";
 const BACKDROP_ID = "mobile-menu-backdrop";
 const TRIGGER_ID = "mobile-menu-trigger";

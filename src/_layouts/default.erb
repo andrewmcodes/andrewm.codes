@@ -15,12 +15,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
 
-    <%#
-      Tells Turbo to wrap its body swap in a same-document view transition.
-      The CSS @view-transition rule separately covers browser-managed visits.
-    %>
-    <meta name="view-transition" content="same-origin">
-
     <meta
       name="theme-color"
       content="<%= site.metadata.theme_color_light %>"
@@ -124,6 +118,22 @@
     >
 
     <script type="module" src="<%= asset_path :js %>"></script>
+
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/*.(md|xml|json|txt|pdf)" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body class="bg-chrome text-mauve-12 font-sans text-body min-h-screen">

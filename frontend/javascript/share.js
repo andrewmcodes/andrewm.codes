@@ -1,5 +1,5 @@
 // @ts-check
-// Web Share API. Delegation pattern so it works after Turbo nav + restore.
+// Web Share API.
 import { onReady } from "./ready.js";
 
 if (navigator.share) {

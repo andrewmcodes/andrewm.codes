@@ -1,11 +1,7 @@
-const boundIndexes = new WeakSet();
-
 function initSectionIndexes() {
   document.querySelectorAll("[data-section-index]").forEach((nav) => {
-    if (boundIndexes.has(nav)) return;
     const headings = [...document.querySelectorAll(nav.dataset.sectionIndex)];
     if (!headings.length) return;
-    boundIndexes.add(nav);
     const select = nav.querySelector("select");
     select.replaceChildren();
     headings.forEach((heading, index) => {
@@ -25,5 +21,4 @@ function initSectionIndexes() {
     });
   });
 }
-document.addEventListener("turbo:load", initSectionIndexes);
 initSectionIndexes();

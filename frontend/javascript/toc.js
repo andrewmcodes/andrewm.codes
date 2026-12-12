@@ -8,16 +8,7 @@
 // under the chrome rather than when it first peeks into view.
 const LINE = 120;
 
-// One listener generation at a time. `start()` re-runs on every Turbo
-// navigation, and without this the scroll and resize handlers accumulated
-// across visits — worst on exactly the long pages this feature exists for.
-let generation = null;
-
 const start = () => {
-  generation?.abort();
-  generation = new AbortController();
-  const { signal } = generation;
-
   const nav = document.querySelector("[data-toc]");
   if (!nav) return;
 
@@ -29,15 +20,11 @@ const start = () => {
     try {
       if (localStorage.getItem("toc-open") === "true") wrap.open = true;
     } catch {}
-    wrap.addEventListener(
-      "toggle",
-      () => {
-        try {
-          localStorage.setItem("toc-open", String(wrap.open));
-        } catch {}
-      },
-      { signal },
-    );
+    wrap.addEventListener("toggle", () => {
+      try {
+        localStorage.setItem("toc-open", String(wrap.open));
+      } catch {}
+    });
   }
 
   const links = [...nav.querySelectorAll("a[href^='#']")];
@@ -82,8 +69,8 @@ const start = () => {
     });
   };
 
-  addEventListener("scroll", onScroll, { passive: true, signal });
-  addEventListener("resize", onScroll, { passive: true, signal });
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
   sync();
 };
 
@@ -92,6 +79,3 @@ if (document.readyState === "loading") {
 } else {
   start();
 }
-
-// Cross-document view transitions swap the body without a fresh page load.
-document.addEventListener("turbo:load", start);

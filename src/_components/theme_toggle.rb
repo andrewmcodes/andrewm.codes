@@ -2,8 +2,8 @@
 #
 # The inline script in default.erb applies the theme before paint;
 # frontend/javascript/theme.js persists the choice, manages roving tabindex /
-# arrow-key selection, and keeps the active segment in sync across Turbo
-# navigations.
+# arrow-key selection, and keeps the active segment in sync with the stored
+# choice.
 #
 # @param context [String, nil] disambiguates the radiogroup's accessible name
 #   when more than one instance is on the page (footer + mobile menu).
