@@ -1,7 +1,6 @@
 // @ts-check
 // "Copy page" button + Markdown dropdown for posts. Fetches the page's
-// Markdown twin (.md) and copies it to the clipboard. Pure event delegation,
-// so it survives Turbo navigations and cached restores.
+// Markdown twin (.md) and copies it to the clipboard.
 
 /** @param {Element} button */
 async function copyPage(button) {

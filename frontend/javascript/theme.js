@@ -3,8 +3,7 @@
 // "system" means no stored preference — we follow prefers-color-scheme and react
 // to OS changes live. "light"/"dark" are explicit, persisted choices. The inline
 // script in default.erb applies the resolved theme before paint; this module
-// handles clicks, OS changes, and keeping the footer segmented control in sync
-// (including after Turbo navigations + cached restores).
+// handles clicks, OS changes, and keeping the footer segmented control in sync.
 const STORAGE_KEY = "theme";
 
 const systemTheme = () => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -80,7 +79,6 @@ function selectValue(value) {
   commit();
 }
 
-// Event delegation so the listener survives Turbo navigations + cached restores.
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-theme-value]");
   if (!btn) return;
@@ -117,13 +115,11 @@ const onSystemChange = () => {
 if (mql.addEventListener) mql.addEventListener("change", onSystemChange);
 else if (mql.addListener) mql.addListener(onSystemChange);
 
-// Re-resolve the theme (not just the controls) on Turbo navigations and
-// bfcache restores so System mode reflects an OS change that happened while a
-// cached page was away.
+// Re-resolve the theme (not just the controls) on bfcache restores so System
+// mode reflects an OS change that happened while a cached page was away.
 const refresh = () => {
   applyTheme();
   syncControls();
 };
-document.addEventListener("turbo:load", refresh);
 window.addEventListener("pageshow", refresh);
 syncControls();

@@ -7,14 +7,8 @@
 import { onReady } from "./ready.js";
 
 const MIN_HEIGHT = 2200; // Short posts need neither; they fit in a few screens.
-/** @type {AbortController | null} */
-let generation = null;
 
 function setup() {
-  generation?.abort();
-  generation = new AbortController();
-  const { signal } = generation;
-
   const article = document.querySelector("article.prose");
   if (!article) return;
 
@@ -44,15 +38,10 @@ function setup() {
     top = button;
   }
 
-  // Turbo cache restores clone the controls but not their direct listeners.
-  top.addEventListener(
-    "click",
-    () => {
-      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      document.querySelector("h1")?.focus?.();
-    },
-    { signal },
-  );
+  top.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    document.querySelector("h1")?.focus?.();
+  });
 
   const update = () => {
     const max = doc.scrollHeight - window.innerHeight;
@@ -62,8 +51,8 @@ function setup() {
   };
 
   update();
-  document.addEventListener("scroll", update, { passive: true, signal });
-  window.addEventListener("resize", update, { passive: true, signal });
+  document.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
 }
 
 onReady(setup);

@@ -1,4 +1,5 @@
 require "minitest_helper"
+require "json"
 
 class TestHomepage < Bridgetown::Test
   describe "/" do
@@ -7,6 +8,14 @@ class TestHomepage < Bridgetown::Test
     it "renders the hero with the author name" do
       h1 = document.query_selector("h1")
       expect(h1.text.strip).must_include "Andrew Mason"
+    end
+
+    it "prefetches same-origin pages but not raw files" do
+      rules = JSON.parse(document.query_selector("script[type='speculationrules']").text)
+      where = rules.fetch("prefetch").first.fetch("where").fetch("and")
+
+      expect(where).must_include({"href_matches" => "/*"})
+      expect(where.dig(1, "not", "href_matches")).must_match(/md\|xml\|json/)
     end
 
     it "links to /posts/" do

@@ -337,10 +337,7 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* View transitions. Turbo reads the `<meta name="view-transition">` in the
-   root layout and wraps its body swap in a same-document transition. The
-   at-rule provides the same progressive enhancement for browser-managed,
-   same-origin navigations when Turbo does not intercept them.
+/* Cross-document view transitions for same-origin navigations.
 
    The source list must not cross-fade with the pane: it is the one thing that
    does not change between navigations, so it is named out of the transition
@@ -388,7 +385,7 @@ a {
   }
 
   /* The transition snapshots are not DOM pseudo-elements matched by `*`, so
-     Turbo's transition needs its own reduced-motion override. */
+     they need their own reduced-motion override. */
   ::view-transition-group(root),
   ::view-transition-old(root),
   ::view-transition-new(root),
