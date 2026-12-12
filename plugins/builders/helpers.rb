@@ -9,6 +9,12 @@
 # - +should_show_toc(resource)+ → whether to render a table of contents
 # - +font_preload_paths+ → fingerprinted Latin Geist woff2 files to preload
 class Builders::Helpers < SiteBuilder
+  PRELOAD_FONT = /\Ageist(-mono)?-latin-wght-normal-\w+\.woff2\z/
+
+  def self.font_preload_paths(manifest)
+    (manifest || {}).values.grep(PRELOAD_FONT).map { |file| "/_bridgetown/static/#{file}" }
+  end
+
   # Registers all view helpers. Runs once during site setup.
   # @return [void]
   def build
@@ -18,9 +24,7 @@ class Builders::Helpers < SiteBuilder
     commit_sha = resolve_commit_sha
 
     helper :font_preload_paths do
-      (site.frontend_manifest || {}).values
-        .grep(/\Ageist(-mono)?-latin-wght-normal-\w+\.woff2\z/)
-        .map { |file| "/_bridgetown/static/#{file}" }
+      self.class.font_preload_paths(site.frontend_manifest)
     end
 
     helper :build_title do |resource|

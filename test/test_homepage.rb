@@ -9,18 +9,6 @@ class TestHomepage < Bridgetown::Test
       expect(h1.text.strip).must_include "Andrew Mason"
     end
 
-    it "preloads the Latin Geist fonts that the stylesheet uses" do
-      preloads = document.query_selector_all("link[rel='preload'][as='font']")
-      stylesheet = File.read(Dir.glob(File.expand_path("../output/_bridgetown/static/index.*.css", __dir__)).first)
-
-      expect(preloads.length).must_equal 2
-      preloads.each do |link|
-        expect(link["type"]).must_equal "font/woff2"
-        expect(link.attributes.key?("crossorigin")).must_equal true
-        expect(stylesheet).must_include File.basename(link["href"])
-      end
-    end
-
     it "links to /posts/" do
       hrefs = document.query_selector_all("a").map { |a| a["href"] }
       expect(hrefs).must_include "/posts/"

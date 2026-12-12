@@ -8,12 +8,34 @@ module Builders; end
 require_relative "../plugins/site_builder"
 require_relative "../plugins/builders/search_index"
 require_relative "../plugins/builders/imagekit"
+require_relative "../plugins/builders/helpers"
 
 # Plain Minitest tests for pure builder logic — no Bridgetown::Test, no site
 # build. Fast feedback for the regex/string handling that's easy to get wrong.
 class TestBuilders < Minitest::Test
   Resource = Struct.new(:relative_url, :relative_path, :data)
   ResourceData = Struct.new(:permalink)
+
+  # -------- Helpers.font_preload_paths --------
+
+  def test_font_preload_paths_picks_only_latin_geist_files
+    manifest = {
+      "javascript/index.js" => "index.ABC.js",
+      "node_modules/.../geist-latin-wght-normal.woff2" => "geist-latin-wght-normal-T72VVCUW.woff2",
+      "node_modules/.../geist-latin-ext-wght-normal.woff2" => "geist-latin-ext-wght-normal-XEQ56JUF.woff2",
+      "node_modules/.../geist-mono-latin-wght-normal.woff2" => "geist-mono-latin-wght-normal-CJNQKXUG.woff2",
+      "node_modules/.../geist-mono-cyrillic-wght-normal.woff2" => "geist-mono-cyrillic-wght-normal-GOIAQAGU.woff2"
+    }
+
+    assert_equal [
+      "/_bridgetown/static/geist-latin-wght-normal-T72VVCUW.woff2",
+      "/_bridgetown/static/geist-mono-latin-wght-normal-CJNQKXUG.woff2"
+    ], Builders::Helpers.font_preload_paths(manifest)
+  end
+
+  def test_font_preload_paths_is_empty_without_a_manifest
+    assert_equal [], Builders::Helpers.font_preload_paths(nil)
+  end
 
   # -------- OgHelper.slug --------
 
