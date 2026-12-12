@@ -1,12 +1,8 @@
 name: Setup
 description: >
-  Ruby + Node + pnpm setup with caching shared by all CI jobs. Pass `node: false` to skip the Node/pnpm half (e.g. the lint job) or `ruby: false` to skip the Ruby half (e.g. the deploy job).
+  Ruby + Node + pnpm setup with caching shared by all CI jobs. Ruby comes from andrewmcodes/actions/setup-ruby, which reads the version from mise.toml. Pass `node: false` to skip the Node/pnpm half or `ruby: false` to skip the Ruby half (e.g. the deploy job).
 
 inputs:
-  ruby-version:
-    description: Ruby version
-    required: false
-    default: "4.0.3"
   node-version:
     description: Node version
     required: false
@@ -24,10 +20,7 @@ runs:
   using: composite
   steps:
     - if: inputs.ruby != 'false'
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ inputs.ruby-version }}
-        bundler-cache: true
+      uses: andrewmcodes/actions/setup-ruby@59ebbcd16f9f7292abed58824b1ab44348470b6c # main
 
     - if: inputs.node != 'false'
       uses: actions/setup-node@v6

@@ -108,7 +108,7 @@ function template(payload) {
     props: {
       style: {
         display: "flex", flexDirection: "column",
-        width: "100%", height: "100%",
+        width: "100%", height: "100%", boxSizing: "border-box",
         background: OG.colors.background, color: OG.colors.foreground,
         padding: OG.layout.padding, fontFamily: "Geist Sans",
       },

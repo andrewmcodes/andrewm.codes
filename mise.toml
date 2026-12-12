@@ -1,5 +1,5 @@
 [tools]
-ruby = "4.0.3"
+ruby = "4.0.10"
 node = "22"
 fnox = "latest"
 

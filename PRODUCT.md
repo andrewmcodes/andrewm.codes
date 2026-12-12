@@ -42,7 +42,7 @@ A working engineer's site, not a personal brand site. What a neighboring site ca
 
 ## Capabilities and Constraints
 
-- Bridgetown 2.2 (ERB + Bridgetown::Component), Ruby 4.0.3, Node 22, pnpm. Tailwind v4 + Radix UI Colors. Torchlight for syntax highlighting. Pagefind for search.
+- Bridgetown 2.2 (ERB + Bridgetown::Component), Ruby 4.0.10, Node 22, pnpm. Tailwind v4 + Radix UI Colors. Torchlight for syntax highlighting. Pagefind for search.
 - Fully static output — no server-side rendering in production. `server/roda_app.rb` is dev-only; do not design features that need a request-time backend.
 - Post URLs are `/p/:slug/`, pages `/:slug/`, projects `/projects/:path/`. Legacy root-level post URLs are auto-redirected by `plugins/builders/redirects.rb`.
 - OG images are generated at production build time from rendered HTML (`scripts/generate-og.mjs`); they do not exist in dev.

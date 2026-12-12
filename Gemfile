@@ -18,6 +18,7 @@ group :development do
   gem "rbs"
   gem "steep"
   gem "standard"
+  gem "bundler-audit"
   gem "debug"
 end
 

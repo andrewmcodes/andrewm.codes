@@ -18,6 +18,4 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
-      - uses: googleapis/release-please-action@v5
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: andrewmcodes/actions/release-please-simple@59ebbcd16f9f7292abed58824b1ab44348470b6c # main

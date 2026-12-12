@@ -21,9 +21,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
+      - uses: andrewmcodes/actions/standard@59ebbcd16f9f7292abed58824b1ab44348470b6c # main
+      - uses: andrewmcodes/actions/bundler-audit@59ebbcd16f9f7292abed58824b1ab44348470b6c # main
       - parallel:
-          - name: standardrb
-            run: bundle exec standardrb
           - name: typecheck
             run: pnpm run typecheck
           - name: steep
