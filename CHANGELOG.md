@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.1.3](https://github.com/andrewmcodes/andrewm.codes/compare/v9.1.2...v9.1.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** patch Ruby security advisories ([#637](https://github.com/andrewmcodes/andrewm.codes/issues/637)) ([0258ecf](https://github.com/andrewmcodes/andrewm.codes/commit/0258ecf8831469f548fdbbc90fa092e70c821cc3))
+
 ## [9.1.2](https://github.com/andrewmcodes/andrewm.codes/compare/v9.1.1...v9.1.2) (2026-12-12)
 
 
